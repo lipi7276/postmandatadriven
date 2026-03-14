@@ -1,0 +1,2 @@
+cd C:\Automation\API\collection zip file
+newman run datadriven.postman_collection.json -d datadrivenDATA.csv -r htmlextra --reporter-htmlextra-export ./results/report.html --reporter-htmlextra-browserTitle "Store API Test Report" --reporter-htmlextra-title "Store API Test Summary"

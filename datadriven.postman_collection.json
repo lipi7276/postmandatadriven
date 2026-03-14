@@ -1,0 +1,223 @@
+{
+  "info": {
+    "_postman_id": "e8cc8525-eb19-4a86-a26f-e6f1a61b4490",
+    "name": "6datadriven",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52368540",
+    "_collection_link": "https://go.postman.co/collection/52368540-e8cc8525-eb19-4a86-a26f-e6f1a61b4490?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsondata = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});\r",
+              "\r",
+              "\r",
+              "pm.collectionVariables.set(\"idd\",jsondata.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"name\": \"{{usernamed}}\",\r\n\"location\": \"{{locationd}}\",\r\n\"phone\": \"{{phnd}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_colldd}}",
+          "host": [
+            "{{url_colldd}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n\"name\": \"{{usernamedd}}\",\r\n\"location\": \"{{locationdd}}\",\r\n\"phone\": \"{{phndd}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{url_colldd}}/{{idd}}",
+          "host": [
+            "{{url_colldd}}"
+          ],
+          "path": [
+            "{{idd}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "putdelete",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.unset(\"usernamed\");\r",
+              "pm.collectionVariables.unset(\"usernamedd\");\r",
+              "pm.collectionVariables.unset(\"phnd\");\r",
+              "pm.collectionVariables.unset(\"phndd\");\r",
+              "pm.collectionVariables.unset(\"locationd\");\r",
+              "pm.collectionVariables.unset(\"locationdd\");\r",
+              "pm.collectionVariables.unset(\"idd\");\r",
+              "\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{url_colldd}}/{{idd}}",
+          "host": [
+            "{{url_colldd}}"
+          ],
+          "path": [
+            "{{idd}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "phn1",
+      "value": ""
+    },
+    {
+      "key": "location1",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "username11",
+      "value": ""
+    },
+    {
+      "key": "location11",
+      "value": ""
+    },
+    {
+      "key": "phn11",
+      "value": ""
+    },
+    {
+      "key": "url_coll",
+      "value": ""
+    }
+  ]
+}
